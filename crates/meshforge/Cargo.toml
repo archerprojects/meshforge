@@ -1,0 +1,49 @@
+# MeshForge — meshforge manifest
+# Version 1.0.0 — Thursday 31 December 2026
+
+[package]
+name = "meshforge"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[[bin]]
+name = "meshforge"
+path = "src/main.rs"
+
+[dependencies]
+forge-geom.workspace = true
+forge-mesh.workspace = true
+forge-modify.workspace = true
+forge-intersect.workspace = true
+forge-repair.workspace = true
+forge-analyse.workspace = true
+forge-rebuild.workspace = true
+forge-remesh.workspace = true
+forge-field.workspace = true
+forge-quantize.workspace = true
+forge-retopo.workspace = true
+forge-render.workspace = true
+forge-io.workspace = true
+
+winit.workspace = true
+wgpu.workspace = true
+egui.workspace = true
+egui-winit.workspace = true
+egui-wgpu.workspace = true
+pollster.workspace = true
+directories.workspace = true
+log.workspace = true
+env_logger.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+toml.workspace = true
+zbus.workspace = true
+png.workspace = true
+
+[lints]
+workspace = true

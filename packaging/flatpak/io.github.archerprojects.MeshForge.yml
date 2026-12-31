@@ -1,0 +1,54 @@
+# MeshForge — Flatpak manifest
+# Version 1.0.0 — Thursday 31 December 2026
+#
+# Local development build from the working tree.
+# The Flathub submission replaces the `dir` source with a pinned git source.
+# Regenerate cargo-sources.json whenever Cargo.lock's external crates change:
+#   python3 flatpak-cargo-generator.py Cargo.lock -o packaging/flatpak/cargo-sources.json
+
+id: io.github.archerprojects.MeshForge
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: meshforge
+
+# Host file access: meshes are opened from and saved beside files on any
+# drive (/media included). Open and Save As still use the desktop's dialogs
+# through the portal.
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --filesystem=host
+
+modules:
+  - name: meshforge
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin
+      env:
+        CARGO_HOME: /run/build/meshforge/cargo
+        CARGO_NET_OFFLINE: 'true'
+    build-commands:
+      - cargo --offline fetch --manifest-path Cargo.toml --verbose
+      - cargo build --offline --release -p meshforge
+      - install -Dm0755 target/release/meshforge ${FLATPAK_DEST}/bin/meshforge
+      - install -Dm0644 packaging/flatpak/${FLATPAK_ID}.desktop ${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop
+      - install -Dm0644 packaging/flatpak/${FLATPAK_ID}.metainfo.xml ${FLATPAK_DEST}/share/metainfo/${FLATPAK_ID}.metainfo.xml
+      - install -Dm0644 packaging/flatpak/${FLATPAK_ID}.xml ${FLATPAK_DEST}/share/mime/packages/${FLATPAK_ID}.xml
+      - install -Dm0644 packaging/flatpak/${FLATPAK_ID}.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
+      - for s in 48 64 128 256; do install -Dm0644 packaging/flatpak/icons/${s}.png ${FLATPAK_DEST}/share/icons/hicolor/${s}x${s}/apps/${FLATPAK_ID}.png; done
+    sources:
+      - type: dir
+        path: ../..
+        # Never copy build output or flatpak-builder state into the build sandbox.
+        skip:
+          - target
+          - build-dir
+          - .flatpak-builder
+          - repo
+          - dist
+      - cargo-sources.json

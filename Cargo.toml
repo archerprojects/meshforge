@@ -1,0 +1,109 @@
+# MeshForge — workspace manifest
+# Version 1.0.0 — Thursday 31 December 2026
+#
+# Dependencies run one way only: forge-geom → forge-mesh → forge-intersect →
+# forge-repair; forge-analyse, forge-rebuild, forge-remesh, forge-field and
+# forge-modify build on forge-mesh; forge-quantize on forge-field; forge-retopo
+# on forge-remesh, forge-field and forge-quantize; forge-render and forge-io sit
+# beside them; the meshforge binary ties them together. Third-party crates are
+# added when first needed, at exact versions locked in Cargo.lock.
+
+[workspace]
+resolver = "3"
+members = [
+    "crates/forge-geom",
+    "crates/forge-mesh",
+    "crates/forge-intersect",
+    "crates/forge-repair",
+    "crates/forge-analyse",
+    "crates/forge-rebuild",
+    "crates/forge-remesh",
+    "crates/forge-field",
+    "crates/forge-modify",
+    "crates/forge-quantize",
+    "crates/forge-retopo",
+    "crates/forge-render",
+    "crates/forge-io",
+    "crates/meshforge",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.95"
+license = "GPL-3.0-or-later"
+authors = ["archerprojects"]
+repository = "https://github.com/archerprojects/meshforge"
+homepage = "https://github.com/archerprojects/meshforge"
+
+[workspace.dependencies]
+# Internal crates.
+forge-geom = { path = "crates/forge-geom" }
+forge-mesh = { path = "crates/forge-mesh" }
+forge-intersect = { path = "crates/forge-intersect" }
+forge-repair = { path = "crates/forge-repair" }
+forge-analyse = { path = "crates/forge-analyse" }
+forge-rebuild = { path = "crates/forge-rebuild" }
+forge-remesh = { path = "crates/forge-remesh" }
+forge-field = { path = "crates/forge-field" }
+forge-modify = { path = "crates/forge-modify" }
+forge-quantize = { path = "crates/forge-quantize" }
+forge-retopo = { path = "crates/forge-retopo" }
+forge-render = { path = "crates/forge-render" }
+forge-io = { path = "crates/forge-io" }
+
+# Windowing, GPU and UI.
+winit = "0.30.13"
+wgpu = "30.0.1"
+egui = "0.36.2"
+egui-winit = "0.36.2"
+egui-wgpu = { version = "0.36.2", features = ["winit", "wayland", "x11"] }
+pollster = "1.0.1"
+bytemuck = { version = "1.25.2", features = ["derive"] }
+
+# Geometry.
+glam = "0.34.1"
+robust = "1.2.0"
+# Sparse linear algebra for the modify engine (production notes §2 item 44):
+# sparse Cholesky for Laplacian editing, ARAP, Poisson merge and unsharp
+# masking. default-features off keeps the C paths (psm, cc) out.
+faer = { version = "0.24.4", default-features = false, features = ["std", "rayon", "sparse-linalg"] }
+# Exact fractions for Resolve Self-Intersections' crossing points (Overwatch,
+# Tuesday 3 November 2026); num-rational 0.4 takes num-bigint 0.4.
+num-rational = "=0.4.2"
+num-bigint = "=0.4.8"
+num-traits = "=0.2.19"
+
+# Support.
+directories = "6.0.0"
+log = "0.4.34"
+env_logger = "0.11.11"
+anyhow = "1.0.104"
+serde = { version = "1.0.229", features = ["derive"] }
+toml = "1.1.8"
+# The desktop file dialog, through the XDG portal (production notes §6.2 item 14).
+zbus = "5.19.0"
+# The window icon, decoded at start; already in the tree through egui's
+# image support (Monday 9 November 2026).
+png = "=0.18.1"
+# Export Canvas Image's JPG (SD-MF-007; Overwatch, Monday 23 November 2026).
+jpeg-encoder = "=0.7.1"
+serde_json = { version = "=1.0.151", features = ["float_roundtrip"] }
+flate2 = "1.1.10"
+crc32fast = "1.5.2"
+e57 = "=0.11.15"
+
+[workspace.lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+lto = "thin"
+
+# Optimise dependencies (wgpu, naga, egui) even in debug builds so the canvas
+# stays responsive while the workspace's own crates keep fast incremental compiles.
+[profile.dev.package."*"]
+opt-level = 2

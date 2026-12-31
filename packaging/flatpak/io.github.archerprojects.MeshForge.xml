@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MeshForge — MIME definitions
+  Version 0.0.217 — Wednesday 23 December 2026
+
+  Defines only the readable mesh/point-cloud formats that freedesktop's
+  shared-mime-info does not already carry. The six it does — STL (model/stl),
+  OBJ (model/obj), glTF (model/gltf+json), GLB (model/gltf-binary),
+  3MF (model/3mf) and Blender (application/x-blender) — are used as-is and are
+  not redefined here. Installed to share/mime/packages so the exported desktop
+  entry's associations resolve.
+-->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="model/x-ply">
+    <comment>Stanford PLY mesh</comment>
+    <glob pattern="*.ply"/>
+  </mime-type>
+  <mime-type type="model/x-xyz">
+    <comment>XYZ point cloud</comment>
+    <glob pattern="*.xyz"/>
+  </mime-type>
+  <mime-type type="model/x-e57">
+    <comment>E57 point cloud</comment>
+    <glob pattern="*.e57"/>
+  </mime-type>
+</mime-info>

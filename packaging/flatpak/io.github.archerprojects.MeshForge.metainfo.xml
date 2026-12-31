@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MeshForge — AppStream metainfo
+  Version 1.0.0 — Thursday 31 December 2026
+  Release notes written and validated offline (appstreamcli validate, no-net).
+  Still pending: screenshots (need the on-screen capture) and the plain
+  appstreamcli validate network checks, which pass once the GitHub repo is
+  published.
+-->
+<component type="desktop-application">
+  <id>io.github.archerprojects.MeshForge</id>
+  <name>MeshForge</name>
+  <summary>Repair meshes and rebuild their topology</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="io.github.archerprojects">
+    <name>archerprojects</name>
+  </developer>
+  <description>
+    <p>
+      MeshForge is a mesh repair and retopology application for Linux. It
+      turns broken meshes from scans, sculpts and other modellers into clean,
+      closed solids, and rebuilds their topology as clean quads, automatically
+      or by hand, ready for printing, casting or further work.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.archerprojects.MeshForge.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/archerprojects/meshforge/main/screenshots/meshforge1.png</image>
+      <caption>Inspect &amp; Repair: the faults found on a mesh, each kind with its fix</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/archerprojects/meshforge/main/screenshots/meshforge2.png</image>
+      <caption>Generate: remesh, rebuild and retopology tools</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/archerprojects/meshforge/main/screenshots/meshforge3.png</image>
+      <caption>Vertex Groups: groups and weights as Blender's</caption>
+    </screenshot>
+  </screenshots>
+  <url type="homepage">https://github.com/archerprojects/meshforge</url>
+  <url type="bugtracker">https://github.com/archerprojects/meshforge/issues</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" date="2026-12-31" type="stable">
+      <description>
+        <p>
+          First public release. MeshForge inspects and repairs meshes — closing
+          holes and fixing non-manifold edges, flipped normals and
+          self-intersections — then rebuilds their topology, automatically or
+          by hand, as clean quads ready for printing, casting or further work.
+        </p>
+        <p>
+          This release hardens data safety: a save no longer discards edits
+          made while it is writing, crash recovery restores the full editable
+          scene (native faces, objects, visibility, selection and vertex
+          groups), background tool previews can no longer apply to the wrong
+          document, worker failures are reported clearly instead of looking
+          like a stalled tool, and replacing a glTF export can no longer damage
+          the previous one.
+        </p>
+      </description>
+    </release>
+    <release version="0.0.86" date="2026-12-23" type="development">
+      <description>
+        <p>
+          Preparing the first public release. MeshForge inspects and repairs
+          meshes — closing holes and fixing non-manifold edges, flipped
+          normals and self-intersections — then rebuilds their topology,
+          automatically or by hand, as clean quads ready for printing, casting
+          or further work. Recent work adds editable, persisted key bindings
+          with command chords and preset keymaps, and wires double-click file
+          associations for every readable mesh format.
+        </p>
+      </description>
+    </release>
+    <release version="0.0.1" date="2026-10-21" type="development">
+      <description>
+        <p>Development scaffold.</p>
+      </description>
+    </release>
+  </releases>
+</component>

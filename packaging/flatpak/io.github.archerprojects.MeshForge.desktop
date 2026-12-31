@@ -1,0 +1,17 @@
+# MeshForge — desktop entry
+# Version 1.0.0 — Thursday 31 December 2026
+# File associations: Exec takes %F and MimeType lists every readable format
+# (forge_io::Format::readable). The six freedesktop already defines are used
+# as-is; PLY, XYZ and E57 come from the shipped MIME package.
+[Desktop Entry]
+Type=Application
+Name=MeshForge
+GenericName=Mesh Repair and Retopology
+Comment=Repair meshes and rebuild their topology
+Exec=meshforge %F
+Icon=io.github.archerprojects.MeshForge
+Terminal=false
+Categories=Graphics;3DGraphics;
+Keywords=3D;mesh;repair;retopology;remesh;quad;jewelry;
+MimeType=model/stl;model/obj;model/gltf+json;model/gltf-binary;model/3mf;application/x-blender;model/x-ply;model/x-xyz;model/x-e57;
+StartupWMClass=io.github.archerprojects.MeshForge

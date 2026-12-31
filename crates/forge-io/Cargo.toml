@@ -1,0 +1,23 @@
+# MeshForge — forge-io manifest
+# Version 1.0.0 — Thursday 31 December 2026
+
+[package]
+name = "forge-io"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+forge-geom.workspace = true
+forge-mesh.workspace = true
+serde_json.workspace = true
+flate2.workspace = true
+crc32fast.workspace = true
+e57.workspace = true
+
+[lints]
+workspace = true

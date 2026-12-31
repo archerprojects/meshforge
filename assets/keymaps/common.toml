@@ -1,0 +1,47 @@
+# MeshForge — Common keymap preset | v1.0.0 | Thursday 31 December 2026
+#
+# A starter set of command chords, applied from Preferences → Keys. The two
+# global taps match the factory keymap. Serialized form of a `keys::Keymap`;
+# keep it in that shape so `keys::presets` can parse it.
+
+[Duplicate.Chord]
+ctrl = true
+shift = true
+alt = false
+key = "D"
+
+[Hide.Chord]
+ctrl = true
+shift = true
+alt = false
+key = "H"
+
+[Inspect.Chord]
+ctrl = true
+shift = true
+alt = false
+key = "I"
+
+["Open / Hide Panel"]
+Tap = "RightCtrl"
+
+[Remesh.Chord]
+ctrl = true
+shift = true
+alt = false
+key = "R"
+
+["Select All".Chord]
+ctrl = true
+shift = true
+alt = false
+key = "A"
+
+[Show.Chord]
+ctrl = true
+shift = true
+alt = false
+key = "U"
+
+["View Pie"]
+Tap = "RightAlt"

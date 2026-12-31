@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!--
+    MeshForge — application icon (original artwork)
+    Version 0.0.226 — Thursday 24 December 2026
+    A panel-beating hammer seen side on, all silver, its pick striking a
+    dent into a wire quad mesh, the handle running to the edge, on a dark
+    rounded square. Drawn new for MeshForge (production notes §2 item 3).
+  -->
+  <defs>
+    <clipPath id="square"><rect x="8" y="8" width="112" height="112" rx="24"/></clipPath>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="24" fill="#2b3036"/>
+  <g fill="none" stroke="#e9ecef" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 84 L24 84 Q32 84 36 91 Q40 84 48 84 L113 84"/>
+    <path d="M14 93 L22 93 Q30 93 36 98 Q42 93 50 93 L114 93"/>
+    <path d="M14 102 L114 102"/>
+    <path d="M13 110 L115 110"/>
+    <path d="M15 84 L13 110"/>
+    <path d="M25 84 L24 110"/>
+    <path d="M36 91 L36 98 L36 110"/>
+    <path d="M50 85 L51 110"/>
+    <path d="M68 84 L70 110"/>
+    <path d="M87 84 L90 110"/>
+    <path d="M105 84 L108 110"/>
+  </g>
+  <g fill="none" stroke="#c3c8cd" stroke-width="2" stroke-linecap="round">
+    <path d="M28 80 L23 77"/>
+    <path d="M44 80 L49 77"/>
+  </g>
+  <g clip-path="url(#square)">
+    <g transform="translate(36,50) scale(1,-1) rotate(-90) scale(0.7)">
+      <path d="M-8 10 C-6 40 -9 80 -8 130 L8 130 C9 80 6 40 8 10 Z" fill="#9aa1a8"/>
+      <path d="M-3 14 C-2 44 -4 84 -3 130" stroke="#c9ced3" stroke-width="2" fill="none"/>
+      <path d="M-38 -6 L-14 -8 L-14 8 L-38 6 Z" fill="#b4bac0"/>
+      <rect x="-46" y="-15" width="9" height="30" rx="3" fill="#e4e7ea"/>
+      <rect x="-14" y="-11" width="25" height="22" rx="2" fill="#cfd4d8"/>
+      <path d="M11 -8 L34 -5 L34 5 L11 8 Z" fill="#b4bac0"/>
+      <path d="M34 -5 L52 0 L34 5 Z" fill="#e4e7ea"/>
+    </g>
+  </g>
+</svg>
